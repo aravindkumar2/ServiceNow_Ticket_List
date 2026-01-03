@@ -1,0 +1,383 @@
+/* ===============================
+   GLOBAL
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F4F5F7;
+}
+
+/* ===============================
+   SIDEBAR
+================================ */
+.sidebar {
+  width: 220px;
+  background: #ffffff;
+  border-right: 1px solid #CED4DA;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  color: #0F4C81;
+}
+
+.nav-item {
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #374151;
+  font-weight: 500;
+}
+
+.nav-item.active {
+  background-color: #E0E7FF;
+  color: #1D4ED8;
+  font-weight: 700;
+}
+
+/* ===============================
+   MAIN / TOP BAR
+================================ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #CED4DA;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #C7D2FE;
+  color: #1E3A8A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===============================
+   CONTENT
+================================ */
+.content {
+  padding: 25px;
+}
+
+.content h1 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ===============================
+   CONTROLS
+================================ */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #D1D5DB;
+  min-width: 200px;
+}
+
+.create-btn {
+  margin-left: auto;
+  background: #00B4D8;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.create-btn:hover {
+  background: #0077B6;
+}
+
+/* ===============================
+   TABLE (DESKTOP)
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #E5E7EB;
+  font-size: 14px;
+  text-align: left;
+}
+
+th {
+  background: #F9FAFB;
+  font-weight: 700;
+}
+
+/* Zebra striping */
+tbody tr:nth-child(even) {
+  background: #f5f6f8;
+}
+
+/* Hover effect */
+tbody tr {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  background: #eef2ff;
+}
+
+/* Date column */
+td:nth-child(6) {
+  font-family: monospace;
+  letter-spacing: 0.4px;
+}
+
+/* Delete button */
+td button {
+  background: #EF4444;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+i{
+  padding: 10px;
+}
+/* ===============================
+   EMPTY STATE
+================================ */
+.empty-state {
+  background: #ffffff;
+  padding: 60px 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.search-box {
+  position: relative;
+  width: 320px;          /* adjust if needed */
+}
+
+.search-box i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #6b7280;        /* gray icon */
+  font-size: 14px;
+  pointer-events: none; /* allows clicking input */
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 36px; /* LEFT padding for icon */
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #374151;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nav-item a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-item a.active i {
+  color: #2563eb;
+}
+
+.nav-item:hover {
+  background: #f1f5ff;
+  color: #2563eb;
+}
+
+.nav-item:hover i {
+  color: #2563eb;
+}
+.nav-item.active {
+  background-color: #E0E7FF;
+  color: #1D4ED8;
+  font-weight: 700;
+}
+
+.nav-item.active i {
+  color: #2563eb;
+}
+
+/* ===============================
+   RESPONSIVE (MOBILE)
+================================ */
+@media (max-width: 768px) {
+
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls input,
+  .controls select,
+  .create-btn {
+    width: 100%;
+  }
+
+  /* TABLE → CARD */
+  table, thead, tbody, tr, td {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    background: #ffffff;
+    margin-bottom: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  tbody tr:hover {
+    transform: none;
+    background: #ffffff;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border: none;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6B7280;
+  }
+
+  td button {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+/* ================================
+   HAMBURGER MENU
+================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: auto;
+}
+
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: #1f2937;
+  border-radius: 2px;
+}
+
+/* ================================
+   MOBILE MENU
+================================ */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+.mobile-nav-item {
+  padding: 14px 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+}
+
+.mobile-nav-item.active {
+  background: #eef2ff;
+  color: #1d4ed8;
+}
+
+/* ================================
+   MOBILE VIEW
+================================ */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ticket Detail</title>
+  <link rel="stylesheet" href="ticket-detail.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <a href="./ticket-list.html" class="back">← Back</a>
+      <h2 id="ticketNumber"></h2>
+    </div>
+
+    <form id="ticketForm">
+      <label>Short Description</label>
+      <input type="text" id="description" />
+
+      <label>Priority</label>
+      <select id="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+
+      <label>State</label>
+      <select id="state">
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+        <option>Closed</option>
+      </select>
+
+      <label>Opened By</label>
+      <input type="text" id="openedBy" />
+
+      <label>Opened Date</label>
+      <input type="datetime-local" id="openedDate" />
+
+      <div class="actions">
+        <button type="button" onclick="updateTicket()">Update Ticket</button>
+      </div>
+    </form>
+
+  </div>
+
+  <script src="ticket-detail.js"></script>
+</body>
+</html>

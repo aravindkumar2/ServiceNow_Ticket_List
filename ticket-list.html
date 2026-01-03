@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketDesk | All Tickets</title>
+
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Google Font -->
+  <!-- <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  /> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="./Ticket-list.css" />
+</head>
+
+<body>
+  <!-- ================= Sidebar (Desktop) ================= -->
+  <aside class="sidebar">
+    <h2><i class="fa-solid fa-ticket"></i> TicketDesk</h2>
+    <div class="nav-item active" onclick="showTickets()"><i class="fa-solid fa-ticket"></i> Tickets</div>
+    <div class="nav-item" onclick="showReports()"><a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a></div>
+    <div class="nav-item" onclick="showAbout()"><a href="about.html"><i class="fa-solid fa-circle-info"></i>  About</a></div>
+  </aside>
+
+  <!-- ================= Mobile Menu ================= -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-nav-item active" onclick="showTickets(); toggleMenu()">Tickets</div>
+    <div class="mobile-nav-item" onclick="showReports(); toggleMenu()">Reports</div>
+    <div class="mobile-nav-item" onclick="showAbout(); toggleMenu()">About</div>
+  </div>
+
+  <!-- ================= Main ================= -->
+  <main class="main">
+    <!-- ================= Top Bar ================= -->
+    <header class="topbar">
+      <!-- Hamburger (Mobile Only) -->
+      <button class="hamburger" id="hamburgerBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- User Info -->
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">G</div>
+        <span id="username">Guest User</span>
+      </div>
+    </header>
+
+    <!-- ================= Content ================= -->
+    <section class="content">
+      <h1>All Tickets</h1>
+
+      <!-- ================= Controls ================= -->
+      <div class="controls">
+        
+        <div class="search-box">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input
+    id="searchInput"
+    type="text"
+    placeholder="Search by Number, Description, Opened By, Date"
+  />
+</div>
+
+
+        <select id="priorityFilter">
+          <option value="">All Priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <select id="stateFilter">
+          <option value="">All States</option>
+          <option value="Open">Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="Closed">Closed</option>
+        </select>
+
+        <button
+          class="create-btn"
+          onclick="window.location.href='create.html'"
+        >
+          + Create Ticket
+        </button>
+      </div>
+
+      <!-- ================= Ticket Table ================= -->
+      <div id="tableContainer"></div>
+    </section>
+  </main>
+
+  <!-- ================= JavaScript ================= -->
+  <script src="./ticket-list.js"></script>
+
+  <!-- ================= Hamburger Script ================= -->
+  <script>
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    function toggleMenu() {
+      mobileMenu.style.display =
+        mobileMenu.style.display === "block" ? "none" : "block";
+    }
+
+    hamburgerBtn.addEventListener("click", toggleMenu);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        mobileMenu.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
